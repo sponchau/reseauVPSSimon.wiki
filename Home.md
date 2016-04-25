@@ -5,6 +5,13 @@
 - sudo docker commit B2B simponchau/b2b
 - sudo docker push simponchau/b2b
 
+ - ### commandes github
+- git init
+- git add dossiersAAjouter
+- git commit -m "mon message"
+- git remote add origin https://github.com/sponchau/repository.git
+- git push -u origin master
+
 ## Serveur DNS
 
  - ### Description
