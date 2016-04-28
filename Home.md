@@ -94,8 +94,8 @@ MySQL:
 - create database team;
 - use team;
 - GRANT SELECT ON team.* TO root@'172.17.0.2' IDENTIFIED BY 'C******1';
-  --> Creer un USER(root),IP(B2B)
-- GRANT SELECT, INSERT, DELETE ON team TO root@'172.17.0.2' IDENTIFIED BY 'C******1';
+  1. Creer un USER(root),IP(B2B)
+- GRANT SELECT,INSERT,DELETE ON team TO root@'172.17.0.2' IDENTIFIED BY 'C******1';
 - FLUSH PRIVILEGES;
   1. To tell the server to reload the grant tables
   2. select * from mysql.user where User='root'; (list of privileges)
