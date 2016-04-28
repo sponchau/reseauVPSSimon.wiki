@@ -68,7 +68,7 @@ Il fonctionne avec apache et php car il communique avec la base de donnée à l'
 
  ## Serveur DB_SERVER
 
-### Comment le configurer?
+- ### Comment le configurer?
 Creer container:
 - sudo docker run -itd --name=DB_SERVER ubuntu
 - sudo docker start DB_SERVER
@@ -81,8 +81,8 @@ Installer service:
 
 Fichier de conf:
 - (How To Enable Remote Access to MySQL Database Server On Kubuntu) 
-- modifier /etc/mysql/my.cnf :	#skip-external-locking		-----> mettre en commentaire
-				bind-address = 172.17.0.4	-----> mettre l'IP de la DB (IP du container DB_SERVER) car a la base, mysql ne se connecte qu'en localhost
+- modifier /etc/mysql/my.cnf :	- #skip-external-locking		-----> mettre en commentaire
+				- bind-address = 172.17.0.4	-----> mettre l'IP de la DB (IP du container DB_SERVER) car a la base, mysql ne se connecte qu'en localhost
 
 MySQL:
 - mysql -u root -p
