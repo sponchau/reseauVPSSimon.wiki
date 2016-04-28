@@ -68,12 +68,16 @@ Il fonctionne avec apache et php car il communique avec la base de donnée à l'
 
 ## Serveur DB_SERVER
 
-### Comment le configurer?
+## Description
+Cette base de donnée contient les informations nécessaires à la base de donnée et n'est accessible que par celui-ci.
+
+### Comment le créer?
 Créer container:
 - sudo docker run -itd --name=DB_SERVER ubuntu
 - sudo docker start DB_SERVER
 - sudo docker attach DB_SERVER
 
+### Comment le configurer?
 Installer service:
 - apt-get install mysql-server
 - (PSSWD = C******1)
