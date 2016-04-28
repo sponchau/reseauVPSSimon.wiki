@@ -66,33 +66,36 @@ Il fonctionne avec apache et php car il communique avec la base de donnée à l'
 - La page php se trouve dans le fichier /var/www/html/index.php
 - Les config se trouvent dans /etc/apache2
 
-## Serveur DB_SERVER
+ ## Serveur DB_SERVER
 
--### Comment le configurer?
--#### Creer container
-sudo docker run -itd --name=DB_SERVER ubuntu
-sudo docker start DB_SERVER
-sudo docker attach DB_SERVER
--#### Installer service
-apt-get install mysql-server
-(PSSWD = C******1)
-service mysql start
--#### Fichier de conf
-(How To Enable Remote Access to MySQL Database Server On Kubuntu) 
-modifier /etc/mysql/my.cnf :	#skip-external-locking		-----> mettre en commentaire
+- ### Comment le configurer?
+Creer container:
+- sudo docker run -itd --name=DB_SERVER ubuntu
+- sudo docker start DB_SERVER
+- sudo docker attach DB_SERVER
+
+Installer service:
+- apt-get install mysql-server
+- (PSSWD = C******1)
+- service mysql start
+
+Fichier de conf:
+- (How To Enable Remote Access to MySQL Database Server On Kubuntu) 
+- modifier /etc/mysql/my.cnf :	#skip-external-locking		-----> mettre en commentaire
 				bind-address = 172.17.0.4	-----> mettre l'IP de la DB (IP du container DB_SERVER) car a la base, mysql ne se connecte qu'en localhost
--#### mysql
-mysql -u root -p
-create database team;
-use team;
-GRANT SELECT ON team.* TO root@'172.17.0.2' IDENTIFIED BY 'C******1';			-----> Creer un USER(root),IP(B2B)
-GRANT SELECT, INSERT, DELETE ON team TO root@'172.17.0.2' IDENTIFIED BY 'C******1';
-FLUSH PRIVILEGES;									-----> To tell the server to reload the grant tables
+
+MySQL:
+- mysql -u root -p
+- create database team;
+- use team;
+- GRANT SELECT ON team.* TO root@'172.17.0.2' IDENTIFIED BY 'C******1';			-----> Creer un USER(root),IP(B2B)
+- GRANT SELECT, INSERT, DELETE ON team TO root@'172.17.0.2' IDENTIFIED BY 'C******1';
+- FLUSH PRIVILEGES;									-----> To tell the server to reload the grant tables
 											-----> select * from mysql.user where User='root'; (list of privileges)
-create table authors(id int, name varchar(20));
-insert into authors(id, name) values (1, "Dimitri");
-insert into authors(id, name) values (2, "Simon");
-insert into authors(id, name) values (3, "Cyril");
+- create table authors(id int, name varchar(20));
+- insert into authors(id, name) values (1, "Dimitri");
+- insert into authors(id, name) values (2, "Simon");
+- insert into authors(id, name) values (3, "Cyril");
 
 ## Serveur intranet
 
