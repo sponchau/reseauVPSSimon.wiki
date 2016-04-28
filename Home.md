@@ -128,6 +128,7 @@ deny from all
 ## Sereur VOIP
 
 ### Description
+Ce container contient l'infrastructure VOIP et utilise Asterisk
 Ce container se trouve sur le vps de Simon et à  l'adresse ip 172.17.0.4
 
 ### Comment le créer?
@@ -207,3 +208,18 @@ Créer les utilisateurs:
 - username = dim		; Nom d'utilisateur
 - secret=secret			; Mot de passe
 - context = work		; Contexte (exploité par le fichier extensions.conf)
+
+### Configuration des boîtes vocales:
+
+Ajouter les lignes ci dessous dans voicemail.conf
+- ;serveremail=maison-voicemail@test.com (mettre en commentaire)
+- [work]
+- 6001 => 1234,Simon Ponchau
+- 6002 => 1234,Verdonck Dimitri
+Modifier extensions.conf
+- [work]
+- exten => _6XXX,1,Dial(SIP/${EXTEN},20)
+- exten => _6XXX,2,VoiceMail(${EXTEN}@work) Cette ligne permet donc de de basculer sur la boîte vocale de l’utilisateur appellé s’il n’y a pas de réponse au bout de 20 secondes.
+
+- ;Numéro de la boite vocale
+- exten => 600,1,VoiceMailMain(${CALLERID(num)}@work) Cette ligne sert a mettre en place un numéro pour que nos utilisateurs puissent consulter leurs boîtes vocales.
