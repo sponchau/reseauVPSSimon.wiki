@@ -68,7 +68,7 @@ Il fonctionne avec apache et php car il communique avec la base de donnée à l'
 
  ## Serveur DB_SERVER
 
-- ### Comment le configurer?
+### Comment le configurer?
 Creer container:
 - sudo docker run -itd --name=DB_SERVER ubuntu
 - sudo docker start DB_SERVER
