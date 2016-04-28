@@ -66,7 +66,7 @@ Il fonctionne avec apache et php car il communique avec la base de donnée à l'
 - La page php se trouve dans le fichier /var/www/html/index.php
 - Les config se trouvent dans /etc/apache2
 
- ## Serveur DB_SERVER
+## Serveur DB_SERVER
 
 ### Comment le configurer?
 Créer container:
@@ -81,8 +81,9 @@ Installer service:
 
 Fichier de conf:
 - (How To Enable Remote Access to MySQL Database Server On Kubuntu) 
-- modifier /etc/mysql/my.cnf :	 #skip-external-locking	--> mettre en commentaire
-				 bind-address = 172.17.0.4 --> mettre l'IP de la DB (IP du container DB_SERVER) car a la base, mysql ne se connecte qu'en localhost
+- modifier /etc/mysql/my.cnf :	 
+   1. #skip-external-locking --> mettre en commentaire
+   2. bind-address = 172.17.0.4 --> mettre l'IP de la DB (IP du container DB_SERVER) car a la base, mysql ne se connecte qu'en localhost
 
 MySQL:
 - mysql -u root -p
@@ -92,8 +93,8 @@ MySQL:
   --> Creer un USER(root),IP(B2B)
 - GRANT SELECT, INSERT, DELETE ON team TO root@'172.17.0.2' IDENTIFIED BY 'C******1';
 - FLUSH PRIVILEGES;
-  --> To tell the server to reload the grant tables
-  --> select * from mysql.user where User='root'; (list of privileges)
+  1. To tell the server to reload the grant tables
+  2. select * from mysql.user where User='root'; (list of privileges)
 - create table authors(id int, name varchar(20));
 - insert into authors(id, name) values (1, "Dimitri");
 - insert into authors(id, name) values (2, "Simon");
