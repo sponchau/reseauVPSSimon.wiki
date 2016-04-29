@@ -214,8 +214,8 @@ Créer les utilisateurs:
 Ajouter les lignes ci dessous dans voicemail.conf
 - ;serveremail=maison-voicemail@test.com (mettre en commentaire)
 - [work]
-- 6001 => 1234,Simon Ponchau
-- 6002 => 1234,Verdonck Dimitri
+- 6001 => ,Simon Ponchau ; Pas de password (sinon, ajouter psswd devant ",") 
+- 6002 => ,Verdonck Dimitri ; Pas de password (sinon, ajouter psswd devant ",")
 Modifier extensions.conf
 - [work]
 - exten => _6XXX,1,Dial(SIP/${EXTEN},20)
