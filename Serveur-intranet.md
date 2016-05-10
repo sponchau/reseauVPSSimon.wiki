@@ -1,0 +1,18 @@
+ - ## Description
+Ce serveur web est accessible uniquement par les employés.
+Ce container docker se trouve sur le vps de Dimitri.
+
+ - ## Comment le créer?
+Pour lancer le serveur web, on utilise cette commande : 
+- sudo docker run -itd --name=intranet -p 80:80 ubuntu (la première fois)
+- sudo docker run -itd --name=WEB -p 80:80 simponchau/intranet (pour lancer depuis l'image que l'on a créer)
+
+ - ## Comment le configurer?
+Il fonctionne avec apache. Pour l'installer ==> apt-get install apache2
+- La page html se trouve dans le fichier /var/www/html
+- Les config se trouvent dans /etc/apache2
+- Pour modifier les droits d'accecibilité il faut aller dans /etc/apache2/apache2.conf et dans <Directory /var/www/> mettre les deux lignes suivantes : 
+
+allow from 193.190.65.65
+
+deny from all
