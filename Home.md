@@ -254,4 +254,12 @@ submission inet n       -       -       -       -       smtpd
 
 smtps     inet  n       -       -       -       -       smtpd
 
+- pour la redirection ajouter un fichier virtual dans /etc/postfix et mettre dedans : contact@wt12.ephec-ti.be kevin@wt12.ephec-ti.be
+
 - #### Dovecot
+
+- ajouter dans /etc/dovecot/dovecot.conf =>
+
+protocols = imap pop3
+
+mail_location = maildir:~/Maildir
