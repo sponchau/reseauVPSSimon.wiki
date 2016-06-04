@@ -26,6 +26,7 @@ webdav vas permettre le partage de fichiers. pour le configurer :
 - mkdir /webdav
 - chown www-data /webdav
 - adduser simon
+- apt-get install apache2-utils
 - htpasswd -c /etc/apache2/webdav.password simon
 - chown root:www-data /etc/apache2/webdav.password
 - chmod 640 /etc/apache2/webdav.password
@@ -41,6 +42,9 @@ dans apache(/etc/apache2/apache2.conf) ajouter après \<Directory /var/www/\>...
    -    AuthName "webdav"
    -    AuthUserFile /etc/apache2/webdav.password
    -    Require valid-user
-- \</Location\><br>sdfdf
+- \</Location\><br>
 
+puis redémarrer : service apache2 restart
+
+- ### client
 
