@@ -30,7 +30,7 @@ webdav vas permettre le partage de fichiers. pour le configurer :
 - chown root:www-data /etc/apache2/webdav.password
 - chmod 640 /etc/apache2/webdav.password
 
-dans apache(/etc/apache2/apache2.conf) ajouter : 
+dans apache(/etc/apache2/apache2.conf) ajouter après \<Directory /var/www/\>...\</Directory\>: 
 
 - Alias /webdav /webdav
 
