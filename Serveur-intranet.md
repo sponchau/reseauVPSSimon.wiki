@@ -31,14 +31,15 @@ webdav vas permettre le partage de fichiers. pour le configurer :
 - chmod 640 /etc/apache2/webdav.password
 
 dans apache(/etc/apache2/apache2.conf) ajouter : 
-Alias /webdav /webdav
 
-<Location /webdav>
-    Options Indexes
-    DAV On
-    AuthType Basic
-    AuthName "webdav"
-    AuthUserFile /etc/apache2/webdav.password
-    Require valid-user
-</Location>
+- Alias /webdav /webdav
+
+- <Location /webdav>
+   -    Options Indexes
+   -    DAV On
+   -    AuthType Basic
+   -    AuthName "webdav"
+   -    AuthUserFile /etc/apache2/webdav.password
+   -    Require valid-user
+- </Location>
 
