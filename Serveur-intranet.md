@@ -16,3 +16,11 @@ Il fonctionne avec apache. Pour l'installer ==> apt-get install apache2
 allow from 193.190.65.65
 
 deny from all
+
+- ## webdav
+webdav vas permettre le partage de fichiers. pour le configurer : 
+
+a2enmod dav
+a2enmod dav_fs
+service apache2 restart
+mkdir /webdav
