@@ -94,3 +94,48 @@ Modifier extensions.conf
 
 - ;Numéro de la boite vocale
 - exten => 600,1,VoiceMailMain(${CALLERID(num)}@work) Cette ligne sert a mettre en place un numéro pour que nos utilisateurs puissent consulter leurs boîtes vocales.
+
+##Que veut dire aveugle et supervisé?
+
+Le transfert d’appel dit aveugle est le fait de transféré un appel directement à une autre personne.
+Le transfert d’appel dit supervisé est le fait d’appeller le destinataire du transfert avant de lui transférer l’appel.
+
+Exemple transfer aveugle:
+
+    1 appel 2
+    1 et 2 sont en communication
+    2 transfert a 3 (transfert aveugle)
+    1 et 3 sont en communication
+    2 est raccroché
+
+Exemple transfert supervisé:
+
+    1 appel 2
+    1 et 2 sont en communication
+    2 appel 3 (transfert supervisé)
+    1 est en attente
+    2 et 3 sont en communication
+    2 raccroche
+    1 et 3 sont en communication
+
+Configuration et mise en place du transfert d’appel
+
+Dans le fichier features.conf se trouvant dans le repertoire /etc/asterisk, repérez les lignes suivantes :
+-;blindxfer => #1;
+-;atxfer => *2;
+
+Ces ligne permettent de configurer une ou plusieurs touches pour transferer un appel.
+
+Pour ma part j’ai dans ce fichier de conf mis comme touches ## pour le transfert aveugle et ** pour le transfert supervisé, donc au final les lignes ressemblent à ceci:
+blindxfer => ## ;
+atxfer => ** ;
+
+Puis dans le fichier extensions.conf on rajoute l’option tT à l’application Dial()
+
+Donc la ligne:
+exten => _6XXX,1,Dial(SIP/${EXTEN},20)
+
+Devient:
+exten => _6XXX,1,Dial(SIP/${EXTEN},20,tT)
+
+Maintenant, après avoir fais un reload d’Asterisk vous pouvez au cours d’un appel appuyer sur les touches ## pour un transfert aveugle ou ** pour un transfert supervisé, une voix dira « Transfert » vous n’aurez qu’alors qu’à taper le numéro de téléphone de la personne à qui vous souhaitez transférer l’appel.
