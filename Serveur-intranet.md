@@ -44,7 +44,20 @@ dans apache(/etc/apache2/apache2.conf) ajouter après \<Directory /var/www/\>...
    -    Require valid-user
 - \</Location\><br>
 
-puis redémarrer : service apache2 restart
+puis redémarrer : service apache2 restart<br>
+pour consulter les dossiers sur un navigateur : intranet.wt12.ephec-ti.be/webdav
 
-<h4>client</h4>
+<h4>Sur le client</h4>
+sudo apt-get install cadaver<br>
+cd ~ <br>
+touch testfile <br>
+cadaver http://intranet.wt12.ephec-ti.be/webdav <br>
+put testfile <br><br>
+pour le modifier : edit testfile<br><br>
+pour faire un dossier : mkdir hello
+
+
+
+
+
 
