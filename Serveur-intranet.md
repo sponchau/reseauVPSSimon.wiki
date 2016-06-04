@@ -20,7 +20,7 @@ deny from all
 - ## webdav
 webdav vas permettre le partage de fichiers. pour le configurer : 
 
-a2enmod dav
-a2enmod dav_fs
-service apache2 restart
-mkdir /webdav
+- a2enmod dav
+- a2enmod dav_fs
+- service apache2 restart
+- mkdir /webdav
