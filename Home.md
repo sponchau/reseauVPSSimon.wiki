@@ -4,6 +4,7 @@
  - ### Commit
 - sudo docker commit B2B simponchau/b2b
 - sudo docker push simponchau/b2b
+- pour se connecter : sudo docker login
 
  - ### commandes github
 - git init
