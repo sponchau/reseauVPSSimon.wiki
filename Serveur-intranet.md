@@ -24,3 +24,21 @@ webdav vas permettre le partage de fichiers. pour le configurer :
 - a2enmod dav_fs
 - service apache2 restart
 - mkdir /webdav
+- chown www-data /webdav
+- adduser simon
+- htpasswd -c /etc/apache2/webdav.password simon
+- chown root:www-data /etc/apache2/webdav.password
+- chmod 640 /etc/apache2/webdav.password
+
+dans apache(/etc/apache2/apache2.conf) ajouter : 
+Alias /webdav /webdav
+
+<Location /webdav>
+    Options Indexes
+    DAV On
+    AuthType Basic
+    AuthName "webdav"
+    AuthUserFile /etc/apache2/webdav.password
+    Require valid-user
+</Location>
+
