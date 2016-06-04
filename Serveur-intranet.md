@@ -34,12 +34,12 @@ dans apache(/etc/apache2/apache2.conf) ajouter :
 
 - Alias /webdav /webdav
 
-- <Location /webdav>
+- \<Location /webdav\>
    -    Options Indexes
    -    DAV On
    -    AuthType Basic
    -    AuthName "webdav"
    -    AuthUserFile /etc/apache2/webdav.password
    -    Require valid-user
-- </Location>
+- \</Location\>
 
