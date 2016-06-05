@@ -1,6 +1,7 @@
  - ## Description
 Ce dépot contient les configurations mail pour un serveur mail dans une image docker.
-Ce container docker se trouve sur le vps de Cyril.
+Ce container docker se trouve sur le vps de Cyril.<br>
+l'adresse générique est contact@wt12.ephec-ti.be et ses mail sont redirigés vers kevin@wt12.ephec-ti.be.
 
  - ## Comment le créer?
 Pour lancer le dépot, on utilise la commande :
