@@ -38,7 +38,6 @@ mail_location = maildir:~/Maildir
 
 
  - ## Envoi mail
-
 telnet 51.255.34.191 25 <br>
 
 HELO wt12.ephec-ti.be <br>
